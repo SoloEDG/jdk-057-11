@@ -4,12 +4,20 @@ export function findCandidates(
   bins: number[],
   observation: Observation,
   threshold: number,
+  unresolved: boolean[] = [],
 ): Candidate[] {
   return bins.flatMap((strength, index) =>
     strength >= threshold &&
     strength >= (bins[index - 1] ?? -Infinity) &&
     strength > (bins[index + 1] ?? -Infinity)
-      ? [{ frequency: frequencyAt(observation.receiver, index), strength, index }]
+      ? [
+          {
+            frequency: frequencyAt(observation.receiver, index),
+            strength,
+            index,
+            unresolved: unresolved[index] ?? false,
+          },
+        ]
       : [],
   );
 }

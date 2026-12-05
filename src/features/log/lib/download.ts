@@ -1,6 +1,6 @@
 import type { LogEntry } from "../../../shared/document";
 export function downloadLog(entries: LogEntry[]) {
-  const blob = new Blob([JSON.stringify({ version: 1, entries }, null, 2)], {
+  const blob = new Blob([JSON.stringify({ version: 2, entries }, null, 2)], {
     type: "application/json",
   });
   const href = URL.createObjectURL(blob);

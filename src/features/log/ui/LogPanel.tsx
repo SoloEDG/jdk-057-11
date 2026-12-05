@@ -20,6 +20,11 @@ export function LogPanel({
             <li key={entry.id} className={entry.result ?? ""}>
               <span className="mono">T+{entry.time}s</span>
               <span>{entry.text}</span>
+              {entry.filterVersion && (
+                <span className="mono" data-testid="log-filter-version">
+                  过滤版本 {entry.filterVersion}
+                </span>
+              )}
               {entry.observation && (
                 <button onClick={() => review(entry.observation!)}>复看原始观测</button>
               )}

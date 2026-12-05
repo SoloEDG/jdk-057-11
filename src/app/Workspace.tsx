@@ -36,7 +36,7 @@ export function Workspace() {
             remaining={radio.remaining}
           />
           <TuningPanel receiver={radio.receiver} update={radio.setReceiver} />
-          <FilterPanel filter={radio.filter} update={radio.setFilter} />
+          <FilterPanel filter={radio.filter} update={radio.setFilter} report={radio.report} />
         </aside>
         <div className="radio-center">
           <section className="sky-panel">
@@ -63,6 +63,7 @@ export function Workspace() {
             candidates={radio.candidates}
             claim={radio.claim}
             remaining={radio.remaining}
+            report={radio.report}
           />
         </div>
         <aside>
@@ -70,6 +71,9 @@ export function Workspace() {
           <section>
             <h2>观测任务</h2>
             <p>先连续观测，再改变指向和过滤条件。天体脉冲随时间变化，地面载波会出现在多个天区。</p>
+            <p>
+              参考天线对消采用校准响应比与归一化 LMS 混合权重（dual-ref-cancel-v1）；响应近似共线的频段标为不可分离、不强行相减。事件候选、日志与瀑布图共用同一过滤版本，原始双路复数读数随观测保存，可在事件分析中回查。
+            </p>
             <p>本地合成信号。每次积分消耗 4 秒，判断复核消耗 8 秒。</p>
           </section>
         </aside>
